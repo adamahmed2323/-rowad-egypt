@@ -18,7 +18,11 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - run: unzip rowad-egypt.zip -d site
+      - run: |
+          unzip rowad-egypt.zip -d site
+          cp upgrade.js site/upgrade.js
+          node --check site/upgrade.js
+          python -c 'from pathlib import Path; p=Path("site/index.html"); s=p.read_text(); p.write_text(s.replace("</html>","<script src=\"upgrade.js\"></script></html>"))'
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
