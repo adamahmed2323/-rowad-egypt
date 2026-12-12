@@ -23,6 +23,9 @@ jobs:
           cp upgrade.js site/upgrade.js
           node --check site/upgrade.js
           python -c 'from pathlib import Path; p=Path("site/index.html"); s=p.read_text(); p.write_text(s.replace("</html>","<script src=\"upgrade.js\"></script></html>"))'
+          cp student-access.js site/student-access.js
+          node --check site/student-access.js
+          python build-entrypoints.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
